@@ -36,5 +36,4 @@ jobs:
           extra-files: |
               /src/api/uic-inventory/package.json,
               /src/api/uic-inventory/package-lock.json,
-              /src/functions/package.json,
-              /src/functions/package-lock.json
+              /src/functions/package.json
