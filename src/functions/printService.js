@@ -3,12 +3,14 @@ import * as geometryEngine from "@arcgis/core/geometry/geometryEngine.js";
 
 import Polygon from "@arcgis/core/geometry/Polygon.js";
 import Point from "@arcgis/core/geometry/Point.js";
+import { getSecret } from "./secretManager.js";
 
 const headers = {
   Referer: "https://www.arcgis.com/apps/mapviewer/index.html?webmap=80c26c2104694bbab7408a4db4ed3382",
 };
 
 export const getPrintMapImageAsync = async (site, wells = []) => {
+  const basemapAccessKey = await getSecret("WIDE_OPEN_QUAD_WORD");
   const body = new URLSearchParams();
   const outputSize = [850, 1200];
 
@@ -24,7 +26,7 @@ export const getPrintMapImageAsync = async (site, wells = []) => {
           layer: "terrain_basemap",
           style: "default",
           tileMatrixSet: "0to19",
-          url: "https://discover.agrc.utah.gov/login/path/sector-snake-paradox-reply/wmts",
+          url: `https://discover.agrc.utah.gov/login/path/${encodeURIComponent(basemapAccessKey)}/wmts`,
           id: "WebTiled_9936",
           title: "Utah Terrain Basemap (WMTS)",
           opacity: 1,
