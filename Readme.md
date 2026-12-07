@@ -97,6 +97,8 @@ cd src/functions
 pnpm start
 ```
 
+The start script sets `dev=true`, so the report function returns PDF bytes directly instead of the signed URL JSON expected by the app. This mode is useful for testing with curl (using the bash scripts in `./scripts`), but downloading an inventory through the app will fail when the API tries to parse the PDF as JSON. Testing through the app requires running the function without `dev=true` and configuring credentials for signed URL generation.
+
 ### Start Dotnet Project
 
 VSCode -> Debug -> .NET Core Launch (web)

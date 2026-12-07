@@ -5,7 +5,7 @@
   "type": "module",
   "main": "report.js",
   "scripts": {
-    "start": "dev=true WATERMARK=true BUCKET=ut-dts-ugrc-uic-inventory-test-documents SECRET_PROJECT_ID=ut-dts-ugrc-uic-inventory-test functions-framework --target=generate",
+    "start": "dev=true WATERMARK=true BUCKET=ut-dts-ugrc-uic-inventory-dev-documents SECRET_PROJECT_ID=ut-dts-ugrc-uic-inventory-dev functions-framework --target=generate",
     "format": "prettier --write . --ignore-path ./.gitignore",
     "watch": "nodemon --exec \"pnpm start\"",
     "test": "vitest"
