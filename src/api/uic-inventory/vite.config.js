@@ -1,9 +1,18 @@
+import googleSecrets from '@ugrc/vite-plugin-google-secrets';
 import react from '@vitejs/plugin-react-swc';
 import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({ command, isPreview }) => ({
+  plugins: [
+    react(),
+    command === 'serve' &&
+      !isPreview &&
+      googleSecrets({
+        projectId: 'ut-dts-ugrc-uic-inventory-dev',
+        secrets: { VITE_API_KEY: 'VITE_API_KEY' },
+      }),
+  ],
   server: {
     proxy: {
       '/api': {
@@ -24,4 +33,4 @@ export default defineConfig({
     // this is only applicable when pnpm-linking the utah-design-package
     dedupe: ['firebase', 'react'],
   },
-});
+}));

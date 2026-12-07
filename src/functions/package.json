@@ -5,7 +5,7 @@
   "type": "module",
   "main": "report.js",
   "scripts": {
-    "start": "dev=true WATERMARK=true BUCKET=ut-dts-agrc-uic-inventory-dev-documents functions-framework --target=generate",
+    "start": "dev=true WATERMARK=true BUCKET=ut-dts-ugrc-uic-inventory-test-documents SECRET_PROJECT_ID=ut-dts-ugrc-uic-inventory-test functions-framework --target=generate",
     "format": "prettier --write . --ignore-path ./.gitignore",
     "watch": "nodemon --exec \"npm run start\"",
     "test": "vitest"
@@ -15,6 +15,7 @@
   "dependencies": {
     "@arcgis/core": "^4.34.8",
     "@google-cloud/functions-framework": "^5.0.2",
+    "@google-cloud/secret-manager": "^6.3.0",
     "@google-cloud/storage": "^7.19.0",
     "base64-stream": "^1.0.0",
     "ky": "^1.14.1",
