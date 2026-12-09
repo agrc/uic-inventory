@@ -2,6 +2,15 @@ name: Workflow Dispatch Events
 
 on:
   workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy to
+        type: choice
+        required: true
+        default: prod
+        options:
+          - dev
+          - prod
 
 jobs:
   publish:
@@ -11,7 +20,7 @@ jobs:
       id-token: write
       contents: read
     environment:
-      name: prod
+      name: ${{ inputs.environment }}
 
     steps:
       - name: ⬇️ Set up code
