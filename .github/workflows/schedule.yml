@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "35 */12 * * *"
   workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to update
+        type: environment
+        required: true
+        default: prod-scheduled
 
 jobs:
   update:
@@ -13,7 +19,7 @@ jobs:
       id-token: write
       contents: read
     environment:
-      name: prod-scheduled
+      name: ${{ inputs.environment || 'prod-scheduled' }}
 
     steps:
       - name: ⬇️ Set up code
