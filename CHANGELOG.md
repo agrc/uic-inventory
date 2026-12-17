@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0-rc.3](https://github.com/agrc/uic-inventory/compare/v1.0.13...v1.1.0-rc.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* get local secrets from GSM ([aee2c8d](https://github.com/agrc/uic-inventory/commit/aee2c8daaa4f6cb91b233144ba789f443b6e4c6d))
+* point to local dev project for uploads and document gotcha ([6eeb2f9](https://github.com/agrc/uic-inventory/commit/6eeb2f91dd8eaf856bb8a790db80dda47d1eb538))
+
 ## [1.0.13](https://github.com/agrc/uic-inventory/compare/v1.0.12...v1.0.13) (2026-07-27)
 
 

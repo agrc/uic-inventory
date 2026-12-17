@@ -24,33 +24,34 @@ chmod +x ./scripts/yada yada
 
 ### API secrets
 
+Get `sync_gsm_secret_to_user_secrets` from our [MISC repository](https://github.com/utahugrc/MISC).
+
 ```sh
+cd src/api
 dotnet user-secrets init
-dotnet user-secrets set "Redis:Configuration" "localhost:6379"
 
-dotnet user-secrets set "UtahId:Authority" "https://login.dts.utah.gov:443/sso/oauth2"
-dotnet user-secrets set "UtahId:ClientId" ""
-dotnet user-secrets set "UtahId:ClientSecret" ""
-
-dotnet user-secrets set "CloudSql:Host" "localhost"
-dotnet user-secrets set "CloudSql:Port" "5432"
-dotnet user-secrets set "CloudSql:Db" "app"
-dotnet user-secrets set "CloudSql:Username" "postgres"
-dotnet user-secrets set "CloudSql:Password" "what password"
-
-dotnet user-secrets set "App:AdminEmail" "you@email.com"
-
-dotnet user-secrets set "SendGrid:Key" "your send grid api key"
-
-dotnet user-secrets set "UPLOAD_BUCKET" "the gcp storage bucket where uploaded files are processed"
-dotnet user-secrets set "STORAGE_BUCKET" "the gcp bucket where scanned files are stored"
-
-dotnet user-secrets set "GroundWaterContacts:Connection" "the connection string for the ground water contacts database"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "Redis_Configuration" "Redis:Configuration"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "UtahId_Authority" "UtahId:Authority"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "UtahId_ClientId" "UtahId:ClientId"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "UtahId_ClientSecret" "UtahId:ClientSecret"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "CloudSql_Host" "CloudSql:Host"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "CloudSql_Port" "CloudSql:Port"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "CloudSql_Db" "CloudSql:Db"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "CloudSql_Username" "CloudSql:Username"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "CloudSql_Password" "CloudSql:Password"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "App_AdminEmail" "App:AdminEmail"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "SendGrid_Key" "SendGrid:Key"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "UPLOAD_BUCKET" "UPLOAD_BUCKET"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "STORAGE_BUCKET" "STORAGE_BUCKET"
+sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "GroundWaterContacts_Connection" "GroundWaterContacts:Connection"
 ```
 
 ### App secrets
 
-1. Duplicate `./src/api/uic-inventory/.env` to `./src/api/uic-inventory/.env.local` and add an API key.
+For local development, the Vite dev server loads `VITE_API_KEY` from Secret Manager in
+`ut-dts-ugrc-uic-inventory-dev`. Use Node.js 22 or newer and authenticate with
+`gcloud auth application-default login`; your account needs access to the secret.
+Production builds continue to receive the API key through the build environment.
 
 ## Database
 
@@ -80,12 +81,25 @@ dotnet dev-certs https --trust
 
 ## Running the project
 
+### Start Containers
+
 ```shell
 gcloud auth login --update-adc
 docker compose -f docker-compose.yaml -f docker-compose.override.yaml up db cache
 ```
 
 If the ports aren't mapping correctly, you may need to run `docker compose down` and then try the above command again.
+
+### Start Functions
+
+```shell
+cd src/functions
+pnpm start
+```
+
+The start script sets `dev=true`, so the report function returns PDF bytes directly instead of the signed URL JSON expected by the app. This mode is useful for testing with curl (using the bash scripts in `./scripts`), but downloading an inventory through the app will fail when the API tries to parse the PDF as JSON. Testing through the app requires running the function without `dev=true` and configuring credentials for signed URL generation.
+
+### Start Dotnet Project
 
 VSCode -> Debug -> .NET Core Launch (web)
 
