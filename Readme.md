@@ -49,7 +49,7 @@ sync_gsm_secret_to_user_secrets ut-dts-ugrc-uic-inventory-dev "GroundWaterContac
 ### App secrets
 
 For local development, the Vite dev server loads `VITE_API_KEY` from Secret Manager in
-`ut-dts-ugrc-uic-inventory-dev`. Use Node.js 22 or newer and authenticate with
+`ut-dts-ugrc-uic-inventory-dev`. Use Node.js 22.12 or newer and authenticate with
 `gcloud auth application-default login`; your account needs access to the secret.
 Production builds continue to receive the API key through the build environment.
 
