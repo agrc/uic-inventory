@@ -3,10 +3,11 @@ import react from '@vitejs/plugin-react-swc';
 import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ command, isPreview }) => ({
+export default defineConfig(({ command, isPreview, mode }) => ({
   plugins: [
     react(),
     command === 'serve' &&
+      mode !== 'test' &&
       !isPreview &&
       googleSecrets({
         projectId: 'ut-dts-ugrc-uic-inventory-dev',
