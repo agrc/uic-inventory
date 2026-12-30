@@ -205,11 +205,6 @@ function CreateContactForm({ data }) {
     mutate(input);
   };
 
-  // these are fine somehow
-  // console.log("control: ", control);
-  // console.log("register: ", register);
-  // console.log("formState: ", formState);
-
 
   return (
     <form onSubmit={handleSubmit(create)} className="mt-10 sm:mt-0">
