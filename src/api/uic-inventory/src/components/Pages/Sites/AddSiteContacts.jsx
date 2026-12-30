@@ -148,7 +148,7 @@ function CreateContactForm({ data }) {
     if (isSerContact) {
       unregister(contactFieldNames);
     } else {
-      contactFieldNames.forEach(register);
+      contactFieldNames.forEach((name) => register(name));
     }
   }, [isSerContact, register, unregister]);
 
